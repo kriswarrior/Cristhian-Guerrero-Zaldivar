@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="CG monogram inside tracking brackets">
+  <title>CG</title>
+  <rect width="128" height="128" rx="26" fill="#060807"/>
+  <g fill="none" stroke="#3dff9a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 46V30H46"/>
+    <path d="M82 30H98V46"/>
+    <path d="M98 82V98H82"/>
+    <path d="M46 98H30V82"/>
+  </g>
+  <text x="64" y="75" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="700" font-size="34" fill="#3dff9a">CG</text>
+</svg>

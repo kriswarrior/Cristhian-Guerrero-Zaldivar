@@ -1,0 +1,339 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { content } from "../data/content.js";
+import { site } from "../data/site.js";
+
+const { lang = "en" } = Astro.props;
+const c = content[lang];
+const r = c.resume;
+const base = site.basePath;
+const prefix = lang === "es" ? "es/" : "";
+const altLang = lang === "es" ? "en" : "es";
+const altHref = `${base}/${altLang === "es" ? "es/" : ""}resume/`;
+const homeHref = `${base}/${prefix}`;
+const cvHref = `${base}/${site.assets.cv[lang]}`;
+---
+
+<BaseLayout lang={lang} path="resume/" title={r.title} description={r.description}>
+  <main class="resume-page" id="main-content">
+    <div class="resume-bar">
+      <a href={homeHref}>&larr; {r.back}</a>
+      <div class="resume-bar-actions">
+        <a href={altHref} hreflang={altLang} lang={altLang} data-set-lang={altLang}>
+          {altLang.toUpperCase()}
+        </a>
+        <button type="button" onclick="window.print()">{r.print}</button>
+        <a href={cvHref} download>{r.download}</a>
+      </div>
+    </div>
+
+    <article class="sheet">
+      <span class="tape tape-a" aria-hidden="true"></span>
+      <span class="tape tape-b" aria-hidden="true"></span>
+
+      <header class="sheet-head">
+        <div>
+          <p class="file-tag">// {r.file} · CG-001</p>
+          <h1>{site.name}</h1>
+          <p class="headline">{r.headline}</p>
+        </div>
+        <div class="sheet-side">
+          <span class="sheet-stamp">{r.stamp}</span>
+          <ul class="sheet-contact">
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li>{site.basedIn}</li>
+            <li><a href={site.links.linkedin}>linkedin.com/in/cristhian-guerrero-z</a></li>
+            <li><a href={site.links.github}>github.com/kriswarrior</a></li>
+            <li><a href={site.links.flowmind}>flowmindstudio.com</a></li>
+          </ul>
+        </div>
+      </header>
+
+      <section>
+        <h2>{r.profileTitle}</h2>
+        <p>{r.profile}</p>
+      </section>
+
+      <section>
+        <h2>{r.frontsTitle}</h2>
+        <div class="fronts">
+          {c.fronts.items.map((f) => (
+            <div>
+              <h3>{f.id} · {f.name}</h3>
+              <p>{f.tags.join(" · ")}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>{r.projectTitle}</h2>
+        <div class="entry">
+          <div class="entry-row">
+            <h3>{c.project.title}</h3>
+            <span>{site.links.flowmind.replace("https://", "")}</span>
+          </div>
+          <p>{c.project.subtitle} {c.project.body}</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>{r.experienceTitle}</h2>
+        {c.experience.items.map((item) => (
+          <div class="entry">
+            <div class="entry-row">
+              <h3>{item.title} · {item.company}</h3>
+              <span>{item.period}</span>
+            </div>
+            <p class="meta">{item.location}</p>
+            <p>{item.body}</p>
+            <ul>
+              {item.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <div class="two-col">
+        <section>
+          <h2>{r.educationTitle}</h2>
+          <div class="entry">
+            <h3>{c.credentials.main.title}</h3>
+            <p>{c.credentials.main.school}, {c.credentials.main.place}</p>
+            <p class="meta">{c.credentials.main.period} · {c.credentials.main.branches.join(" · ")}</p>
+          </div>
+          {c.credentials.other.map((o) => (
+            <div class="entry">
+              <h3>{o.school}</h3>
+              <p>{o.degree}</p>
+              <p class="meta">{o.period}</p>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          <h2>{r.stackTitle}</h2>
+          {c.arsenal.groups.map((g) => (
+            <div class="entry">
+              <h3>{g.title}</h3>
+              <p>{g.items.join(", ")}</p>
+            </div>
+          ))}
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    import "../scripts/main.js";
+  </script>
+
+  <style>
+    .resume-page {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 24px, 980px);
+      margin: 0 auto;
+      padding: 1.4rem 0 4rem;
+    }
+    .resume-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-bottom: 1.4rem;
+      font: 500 0.78rem var(--font-mono);
+      color: var(--muted);
+    }
+    .resume-bar a:hover {
+      color: var(--green);
+    }
+    .resume-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .resume-bar-actions a,
+    .resume-bar-actions button {
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(61, 255, 154, 0.05);
+      color: var(--ink);
+      font: 500 0.74rem var(--font-mono);
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .resume-bar-actions a:hover,
+    .resume-bar-actions button:hover {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    :global(.bg-scan) {
+      display: none;
+    }
+
+    /* The paper dossier */
+    .sheet {
+      --paper: #ebe8e0;
+      --ink-paper: #15130f;
+      --soft: #4b473f;
+      --accent: #0b7a45;
+      position: relative;
+      padding: clamp(1.6rem, 5vw, 3.2rem);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.5), transparent 50%),
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.012) 0 2px, transparent 2px 4px),
+        var(--paper);
+      color: var(--ink-paper);
+      border-radius: 4px;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      font-size: 0.95rem;
+    }
+    .tape {
+      position: absolute;
+      width: 110px;
+      height: 28px;
+      background: rgba(214, 204, 160, 0.6);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .tape-a { top: -12px; left: 8%; transform: rotate(-4deg); }
+    .tape-b { top: -10px; right: 10%; transform: rotate(3deg); }
+
+    .sheet-head {
+      display: grid;
+      gap: 1.1rem;
+      padding-bottom: 1.4rem;
+      margin-bottom: 1.6rem;
+      border-bottom: 3px double var(--ink-paper);
+    }
+    .file-tag {
+      font: 500 0.72rem var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sheet h1 {
+      margin: 0.3rem 0;
+      font: 700 clamp(2.4rem, 7vw, 4.2rem) / 0.95 var(--font-display);
+      text-transform: uppercase;
+    }
+    .headline {
+      color: var(--soft);
+      font-weight: 500;
+    }
+    .sheet-side {
+      display: flex;
+      flex-wrap: wrap-reverse;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+    }
+    .sheet-stamp {
+      padding: 0.25rem 0.8rem;
+      border: 2px solid var(--accent);
+      border-radius: 4px;
+      font: 700 0.8rem var(--font-mono);
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      transform: rotate(4deg);
+    }
+    .sheet .sheet-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 1.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font: 400 0.76rem var(--font-mono);
+      color: var(--soft);
+    }
+    .sheet-contact a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .sheet section {
+      margin-bottom: 1.6rem;
+    }
+    .sheet h2 {
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid rgba(21, 19, 15, 0.25);
+      font: 700 1.25rem var(--font-display);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sheet h3 {
+      font: 700 1.1rem var(--font-display);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .sheet p {
+      color: var(--soft);
+    }
+    .meta {
+      font: 400 0.76rem var(--font-mono);
+    }
+    .entry {
+      margin-bottom: 1rem;
+    }
+    .entry-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.2rem 1rem;
+    }
+    .entry-row span {
+      font: 400 0.76rem var(--font-mono);
+      color: var(--soft);
+    }
+    .sheet ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.1rem;
+      list-style: disc;
+      color: var(--soft);
+    }
+    .fronts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem 1.4rem;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 2rem;
+    }
+
+    @media (max-width: 720px) {
+      .fronts,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      :global(body) {
+        background: #fff !important;
+      }
+      .resume-bar,
+      .tape {
+        display: none !important;
+      }
+      .resume-page {
+        width: 100%;
+        padding: 0;
+      }
+      .sheet {
+        --paper: #fff;
+        padding: 0;
+        background: #fff;
+        box-shadow: none;
+        font-size: 10.5pt;
+      }
+    }
+  </style>
+</BaseLayout>

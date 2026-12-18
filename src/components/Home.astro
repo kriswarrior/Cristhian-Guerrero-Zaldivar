@@ -1,0 +1,503 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { content } from "../data/content.js";
+import { site } from "../data/site.js";
+
+const { lang = "en" } = Astro.props;
+const c = content[lang];
+const base = site.basePath;
+const prefix = lang === "es" ? "es/" : "";
+const altLang = lang === "es" ? "en" : "es";
+const altHref = `${base}/${altLang === "es" ? "es/" : ""}`;
+const homeHref = `${base}/${prefix}`;
+const resumeHref = `${base}/${prefix}resume/`;
+const cvHref = `${base}/${site.assets.cv[lang]}`;
+
+const hero = site.assets.heroPortrait;
+const face = site.assets.faceId;
+const asset = (p) => `${base}/${p}`;
+
+const sections = [
+  ["about", c.ui.nav.about],
+  ["fronts", c.ui.nav.fronts],
+  ["credentials", c.ui.nav.credentials],
+  ["project", c.ui.nav.project],
+  ["contact", c.ui.nav.contact],
+];
+
+const contactValues = {
+  email: { text: site.email, href: `mailto:${site.email}` },
+  linkedin: { text: "linkedin.com/in/cristhian-guerrero-z", href: site.links.linkedin },
+  github: { text: "github.com/kriswarrior", href: site.links.github },
+  flowmind: { text: "flowmindstudio.com", href: site.links.flowmind },
+};
+
+const p = c.ui.palette;
+const paletteItems = [
+  ...sections.map(([id, label]) => ({ group: "go", label, href: `#${id}` })),
+  { group: "act", label: p.copyEmail, action: "copy-email", doneLabel: p.copied },
+  { group: "act", label: p.downloadCv, href: cvHref, download: true },
+  { group: "act", label: p.openResume, href: resumeHref },
+  { group: "act", label: p.switchLang, href: altHref, lang: altLang },
+  { group: "link", label: "LinkedIn", href: site.links.linkedin, external: true },
+  { group: "link", label: "GitHub", href: site.links.github, external: true },
+  { group: "link", label: "FlowMind Studio", href: site.links.flowmind, external: true },
+];
+const paletteData = { items: paletteItems, email: site.email, groups: p.groups, empty: p.empty };
+
+const hud = c.hero.hud;
+---
+
+<BaseLayout lang={lang}>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/avif"
+    href={asset(`${hero}-800.avif`)}
+    imagesrcset={`${asset(`${hero}-800.avif`)} 800w, ${asset(`${hero}-1600.avif`)} 1600w`}
+    imagesizes="(max-width: 900px) 100vw, 640px"
+  />
+
+  <a class="skip-link" href="#main-content">{c.ui.skip}</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="CG">
+      <span class="brand-mark">CG</span>
+      <span class="brand-name">{site.name}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      {sections.map(([id, label]) => <a href={`#${id}`} data-nav={id}>{label}</a>)}
+    </nav>
+
+    <div class="header-tools">
+      <a
+        class="lang-switch"
+        href={altHref}
+        hreflang={altLang}
+        lang={altLang}
+        data-set-lang={altLang}
+        aria-label={c.ui.switchLabel}
+      >
+        <span class="lang-current">{lang.toUpperCase()}</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-alt">{altLang.toUpperCase()}</span>
+      </a>
+      <button type="button" class="palette-btn" data-open-palette aria-haspopup="dialog">
+        <span class="palette-icon" aria-hidden="true">☰</span>
+        <span class="palette-btn-label">{c.ui.menu}</span>
+        <kbd>{p.hint}</kbd>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{c.hero.eyebrow}</p>
+        <h1 class="hero-name">
+          <span>Cristhian</span>
+          <span>Guerrero</span>
+          <span>Zaldivar</span>
+        </h1>
+        <p class="hero-intro">{c.hero.intro}<span class="caret" aria-hidden="true"></span></p>
+        <p class="hero-body">{c.hero.body}</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#credentials">{c.hero.ctas.primary}</a>
+          <a class="btn btn-ghost" href="#project">{c.hero.ctas.secondary}</a>
+          <a class="btn btn-ghost" href="#contact">{c.hero.ctas.tertiary}</a>
+        </div>
+
+        <dl class="hero-facts">
+          {c.hero.facts.map((f) => (
+            <div>
+              <dt>{f.value}</dt>
+              <dd>{f.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <figure class="hud">
+        <div class="hud-frame">
+          <picture>
+            <source
+              type="image/avif"
+              srcset={`${asset(`${hero}-800.avif`)} 800w, ${asset(`${hero}-1600.avif`)} 1600w`}
+              sizes="(max-width: 900px) 100vw, 640px"
+            />
+            <source
+              type="image/webp"
+              srcset={`${asset(`${hero}-800.webp`)} 800w, ${asset(`${hero}-1600.webp`)} 1600w`}
+              sizes="(max-width: 900px) 100vw, 640px"
+            />
+            <img
+              class="hud-photo"
+              src={asset(`${hero}-1600.webp`)}
+              alt={c.hero.figureAlt}
+              width="1600"
+              height="2000"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+          <span class="hud-tint" aria-hidden="true"></span>
+          <span class="hud-sweep" aria-hidden="true"></span>
+
+          <div class="hud-overlay" aria-hidden="true">
+            <svg class="hud-skeleton" viewBox="0 0 100 125" preserveAspectRatio="none">
+              <g class="sk-lines">
+                <path d="M54.5 58.5 L32.5 63.1 L24 86.9" />
+                <path d="M54.5 58.5 L84 60.9 L93 95.6" />
+                <path d="M54.5 58.5 L55 80" />
+              </g>
+              <g class="sk-dots">
+                <circle cx="54.5" cy="58.5" r="0.9" />
+                <circle cx="32.5" cy="63.1" r="0.9" />
+                <circle cx="84" cy="60.9" r="0.9" />
+                <circle cx="24" cy="86.9" r="0.9" />
+                <circle cx="93" cy="95.6" r="0.9" />
+                <circle cx="55" cy="80" r="0.9" />
+              </g>
+            </svg>
+
+            <div class="hud-track">
+              <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+              <span class="hud-cross"></span>
+            </div>
+            <span class="hud-track-label">{hud.tracking}</span>
+
+            <div class="hud-panel hud-cam">
+              <p class="hud-title">{hud.cam}</p>
+              <p class="hud-sub">{hud.camSub}</p>
+              <p class="hud-row"><span>UTC</span> <b data-utc>0000-00-00 00:00:00</b></p>
+              <p class="hud-row"><span>LAT</span> <b>{site.coords.lat}</b></p>
+              <p class="hud-row"><span>LON</span> <b>{site.coords.lon}</b></p>
+              <p class="hud-online"><i></i>{hud.online}</p>
+            </div>
+
+            <div class="hud-panel hud-face">
+              <div class="hud-face-img">
+                <picture>
+                  <source type="image/avif" srcset={asset(`${face}-400.avif`)} />
+                  <img src={asset(`${face}-400.webp`)} alt="" width="400" height="400" loading="lazy" />
+                </picture>
+              </div>
+              <div class="hud-face-data">
+                <p class="hud-title">{hud.faceTitle}</p>
+                {hud.faceRows.map(([k, v]) => (
+                  <p class="hud-row"><span>{k}</span> <b>{v}</b></p>
+                ))}
+                <p class="hud-row"><span>{hud.match}</span> <b class="hud-green">99.8%</b></p>
+              </div>
+            </div>
+
+            <div class="hud-panel hud-analysis">
+              <p class="hud-title">{hud.analysis}</p>
+              <ul>
+                {hud.checks.map((t) => <li><span>{t}</span><b>✓</b></li>)}
+              </ul>
+            </div>
+
+            <div class="hud-panel hud-radar">
+              <svg viewBox="0 0 80 80" role="presentation">
+                <rect x="1" y="1" width="78" height="78" fill="none" />
+                <g class="radar-grid">
+                  <path d="M0 20H80M0 40H80M0 60H80M20 0V80M40 0V80M60 0V80" />
+                </g>
+                <g class="radar-blocks">
+                  <rect x="8" y="8" width="18" height="14" />
+                  <rect x="32" y="10" width="14" height="22" />
+                  <rect x="52" y="8" width="20" height="16" />
+                  <rect x="8" y="30" width="16" height="24" />
+                  <rect x="30" y="44" width="22" height="12" />
+                  <rect x="56" y="34" width="16" height="30" />
+                  <rect x="12" y="60" width="26" height="12" />
+                  <rect x="44" y="62" width="14" height="10" />
+                </g>
+                <circle class="radar-ring" cx="40" cy="40" r="9" />
+                <circle class="radar-dot" cx="40" cy="40" r="2.4" />
+                <path class="radar-cross" d="M40 24V34M40 46V56M24 40H34M46 40H56" />
+              </svg>
+              <p class="hud-locked"><i></i>{hud.locked}</p>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <header class="section-head reveal">
+        <p class="kicker"><span>01</span>{c.about.kicker}</p>
+        <h2>{c.about.title}</h2>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          {c.about.paragraphs.map((t) => <p>{t}</p>)}
+        </div>
+
+        <div class="terminal reveal" role="img" aria-label="Terminal">
+          <div class="terminal-bar">
+            <i></i><i></i><i></i>
+            <span>cg@profile: ~</span>
+          </div>
+          <div class="terminal-body">
+            {c.about.terminal.map((line, i) => (
+              <div class="t-block" style={`--i:${i}`}>
+                <div class="t-line">
+                  <span class="t-prompt">$</span>
+                  <span class="t-cmd" style={`--n:${line.cmd.length}`}>{line.cmd}</span>
+                </div>
+                <div class="t-out">{line.out}</div>
+              </div>
+            ))}
+            <div class="t-block t-last" style={`--i:${c.about.terminal.length}`}>
+              <div class="t-line"><span class="t-prompt">$</span><span class="t-caret"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRONTS -->
+    <section class="section" id="fronts">
+      <header class="section-head reveal">
+        <p class="kicker"><span>02</span>{c.fronts.kicker}</p>
+        <h2>{c.fronts.title}</h2>
+        <p class="section-intro">{c.fronts.intro}</p>
+      </header>
+
+      <div class="fronts-grid">
+        {c.fronts.items.map((f) => (
+          <article class="panel front-card reveal">
+            <span class="front-id" aria-hidden="true">{f.id}</span>
+            <p class="front-name">{f.name}</p>
+            <h3>{f.headline}</h3>
+            <p>{f.body}</p>
+            <ul class="chips" role="list">
+              {f.tags.map((t) => <li>{t}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section class="section" id="credentials">
+      <header class="section-head reveal">
+        <p class="kicker"><span>03</span>{c.credentials.kicker}</p>
+        <h2>{c.credentials.title}</h2>
+      </header>
+
+      <div class="cred-grid">
+        <article class="panel cred-main reveal">
+          <div class="stamp" aria-hidden="true">{c.credentials.stamp}</div>
+          <p class="cred-label">{c.credentials.degreeLabel}</p>
+          <h3>{c.credentials.main.title}</h3>
+          <p class="cred-school">{c.credentials.main.school}</p>
+          <p class="cred-place">{c.credentials.main.place} · {c.credentials.main.period}</p>
+          <p class="cred-body">{c.credentials.main.body}</p>
+          <ul class="branches" role="list">
+            {c.credentials.main.branches.map((b, i) => (
+              <li><span>{String(i + 1).padStart(2, "0")}</span>{b}</li>
+            ))}
+          </ul>
+        </article>
+
+        <div class="cred-side">
+          {c.credentials.other.map((o) => (
+            <article class="panel cred-other reveal">
+              <p class="cred-label">{o.period}</p>
+              <h3>{o.school}</h3>
+              <p>{o.degree}</p>
+            </article>
+          ))}
+
+          <div class="panel arsenal reveal">
+            <p class="cred-label">{c.arsenal.kicker.toUpperCase()} · {c.arsenal.title.replace(/\.$/, "")}</p>
+            <div class="arsenal-groups">
+              {c.arsenal.groups.map((g) => (
+                <div>
+                  <h4>{g.title}</h4>
+                  <ul class="chips" role="list">
+                    {g.items.map((t) => <li>{t}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <header class="section-head reveal">
+        <p class="kicker"><span>04</span>{c.experience.kicker}</p>
+        <h2>{c.experience.title}</h2>
+      </header>
+
+      <ol class="timeline">
+        {c.experience.items.map((item) => (
+          <li class="reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="panel tl-card">
+              <p class="tl-period">{item.period}</p>
+              <h3>{item.title} <span>@ {item.company}</span></h3>
+              <p class="tl-loc">{item.location}</p>
+              <p>{item.body}</p>
+              <ul class="tl-points">
+                {item.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- FLAGSHIP PROJECT -->
+    <section class="section" id="project">
+      <header class="section-head reveal">
+        <p class="kicker"><span>05</span>{c.project.kicker}</p>
+        <h2>{c.project.title}</h2>
+        <p class="section-intro">{c.project.subtitle}</p>
+      </header>
+
+      <article class="panel case reveal">
+        <a
+          class="case-media"
+          href={site.links.flowmind}
+          target="_blank"
+          rel="noreferrer noopener"
+          aria-label={c.project.cta}
+        >
+          <picture>
+            <source
+              type="image/avif"
+              srcset={`${asset(`${site.assets.flowmindPreview}-720.avif`)} 720w, ${asset(`${site.assets.flowmindPreview}-1440.avif`)} 1440w`}
+              sizes="(max-width: 1020px) 100vw, 640px"
+            />
+            <source
+              type="image/webp"
+              srcset={`${asset(`${site.assets.flowmindPreview}-720.webp`)} 720w, ${asset(`${site.assets.flowmindPreview}-1440.webp`)} 1440w`}
+              sizes="(max-width: 1020px) 100vw, 640px"
+            />
+            <img
+              src={asset(`${site.assets.flowmindPreview}-1440.webp`)}
+              alt={c.project.imageAlt}
+              width="1440"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="case-live"><i></i>{c.project.live}</span>
+          <span class="case-id">{c.project.caseId}</span>
+        </a>
+
+        <div class="case-body">
+          <p>{c.project.body}</p>
+          <ul class="tl-points">
+            {c.project.shows.map((s) => <li>{s}</li>)}
+          </ul>
+          <ul class="chips" role="list">
+            {c.project.tags.map((t) => <li>{t}</li>)}
+          </ul>
+          <a
+            class="btn btn-primary"
+            href={site.links.flowmind}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            {c.project.cta} <span aria-hidden="true">↗</span>
+          </a>
+          <p class="case-note">{c.project.confidential}</p>
+        </div>
+      </article>
+
+      <article class="panel locked reveal">
+        <span class="locked-id">{c.project.locked.id}</span>
+        <div>
+          <h3>{c.project.locked.title}</h3>
+          <p>{c.project.locked.body}</p>
+        </div>
+        <span class="redacted" aria-hidden="true"></span>
+        <span class="locked-status">{c.project.locked.status}</span>
+      </article>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <header class="section-head reveal">
+        <p class="kicker"><span>06</span>{c.contact.kicker}</p>
+        <h2>{c.contact.title}</h2>
+        <p class="section-intro">{c.contact.body}</p>
+      </header>
+
+      <div class="terminal contact-term reveal">
+        <div class="terminal-bar">
+          <i></i><i></i><i></i>
+          <span>cg@profile: ./contact --list</span>
+        </div>
+        <div class="terminal-body">
+          {c.contact.rows.map((row) => (
+            <div class="c-row">
+              <span class="c-key">{row.label}</span>
+              <a
+                href={contactValues[row.key].href}
+                target={row.key === "email" ? undefined : "_blank"}
+                rel="noreferrer noopener"
+              >
+                {contactValues[row.key].text}
+              </a>
+              {row.key === "email" && (
+                <button type="button" class="copy-btn" data-copy-email data-done={c.contact.copied}>
+                  {c.contact.copy}
+                </button>
+              )}
+            </div>
+          ))}
+          <div class="c-actions">
+            <a class="btn btn-primary" href={cvHref} download>{c.contact.cv}</a>
+            <a class="btn btn-ghost" href={resumeHref}>{c.contact.resume}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>{c.footer}</p>
+    <p class="footer-meta">© {new Date().getFullYear()} · <a href={homeHref}>{site.name}</a></p>
+  </footer>
+
+  <dialog id="palette" class="palette" aria-label={p.placeholder}>
+    <form method="dialog" class="palette-box">
+      <div class="palette-head">
+        <span aria-hidden="true">&gt;</span>
+        <input
+          id="palette-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder={p.placeholder}
+          aria-label={p.placeholder}
+        />
+        <button type="submit" class="palette-close" aria-label={p.close}>esc</button>
+      </div>
+      <ul id="palette-list" class="palette-list" role="listbox"></ul>
+    </form>
+  </dialog>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <script type="application/json" id="palette-data" set:html={JSON.stringify(paletteData)} />
+
+  <script>
+    import "../scripts/main.js";
+  </script>
+</BaseLayout>
