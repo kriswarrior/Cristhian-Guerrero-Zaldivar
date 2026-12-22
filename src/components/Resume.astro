@@ -100,9 +100,11 @@ const cvHref = `${base}/${site.assets.cv[lang]}`;
             </div>
             <p class="meta">{item.location}</p>
             <p>{item.body}</p>
-            <ul>
-              {item.highlights.map((h) => <li>{h}</li>)}
-            </ul>
+            {item.highlights.length > 0 && (
+              <ul>
+                {item.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+            )}
           </div>
         ))}
       </section>

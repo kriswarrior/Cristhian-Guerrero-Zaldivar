@@ -145,7 +145,7 @@ export const content = {
       main: {
         title: "Engineer in Cybersecurity",
         school: "University of Informatics Sciences (UCI)",
-        place: "Havana, Cuba",
+        place: "Havana, Cuba (remote)",
         period: "August 2022 - August 2026",
         body:
           "Engineering degree with training across the main branches of cybersecurity:",
@@ -198,6 +198,14 @@ export const content = {
             "Performance, search and security-aware structure",
             "Four client websites live in production",
           ],
+        },
+        {
+          title: "Stocking 2 Team Lead",
+          company: "Walmart",
+          period: "November 2023 - December 2026",
+          location: "Austin, Texas | On-site",
+          body: "Started as an associate and was promoted to team lead in February 2025.",
+          highlights: [],
         },
         {
           title: "Cybersecurity Analyst",
@@ -458,7 +466,7 @@ export const content = {
       main: {
         title: "Ingeniero en Ciberseguridad",
         school: "Universidad de las Ciencias Informáticas (UCI)",
-        place: "La Habana, Cuba",
+        place: "La Habana, Cuba (a distancia)",
         period: "agosto 2022 - agosto 2026",
         body:
           "Título de ingeniería con formación en las principales ramas de la ciberseguridad:",
@@ -511,6 +519,14 @@ export const content = {
             "Estructura orientada a rendimiento, búsqueda y seguridad",
             "Cuatro sitios web de clientes en producción",
           ],
+        },
+        {
+          title: "Líder de equipo (Stocking 2)",
+          company: "Walmart",
+          period: "noviembre 2023 - diciembre 2026",
+          location: "Austin, Texas | Presencial",
+          body: "Empecé como asociado y pasé a líder de equipo en febrero de 2025.",
+          highlights: [],
         },
         {
           title: "Analista de Ciberseguridad",

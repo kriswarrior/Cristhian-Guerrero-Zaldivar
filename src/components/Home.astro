@@ -351,9 +351,11 @@ const hud = c.hero.hud;
               <h3>{item.title} <span>@ {item.company}</span></h3>
               <p class="tl-loc">{item.location}</p>
               <p>{item.body}</p>
-              <ul class="tl-points">
-                {item.highlights.map((h) => <li>{h}</li>)}
-              </ul>
+              {item.highlights.length > 0 && (
+                <ul class="tl-points">
+                  {item.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+              )}
             </div>
           </li>
         ))}
