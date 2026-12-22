@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "generate:cv": "node scripts/generate-cv-pdf.mjs",
-    "build": "npm run generate:cv && astro build",
+    "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {

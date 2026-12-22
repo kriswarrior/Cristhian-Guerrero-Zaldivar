@@ -9,7 +9,6 @@ open source projects and live client websites.
 - Astro 4, static output
 - Custom CSS and vanilla JS (no UI frameworks)
 - Self-hosted fonts via Fontsource (Barlow Condensed, JetBrains Mono, Inter)
-- Dependency-free CV PDF generator (EN + ES)
 
 ## Structure
 
@@ -21,7 +20,7 @@ open source projects and live client websites.
 | `src/components/Resume.astro` | Printable resume dossier |
 | `src/pages/` | `/`, `/es/`, `/resume/`, `/es/resume/`, `404` |
 | `src/scripts/main.js` | Clock, reveal, Ctrl+K palette, copy email, boot |
-| `scripts/generate-cv-pdf.mjs` | Builds `public/assets/cv/*-CV-EN.pdf` and `*-CV-ES.pdf` |
+| `public/assets/cv/` | CV PDFs (EN + ES), replaced by hand |
 
 ## Language
 
@@ -43,7 +42,7 @@ npm run dev
 npm run build
 ```
 
-Generates `dist/` for GitHub Pages and the two CV PDFs in `public/assets/cv/`.
+Generates `dist/` for GitHub Pages.
 
 ## URL
 

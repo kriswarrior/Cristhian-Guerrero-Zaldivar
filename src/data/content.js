@@ -1,4 +1,4 @@
-// Bilingual content. Plain JS (no Astro imports) so the CV generator can reuse it.
+// Bilingual content.
 // Client sites are listed with each client's permission.
 
 export const content = {
@@ -133,7 +133,7 @@ export const content = {
           headline: "Secure the platform.",
           body:
             "Cloud security fundamentals, identity and access, and secure deployment pipelines for modern infrastructure.",
-          tags: ["Identity & access", "Secure deployment", "Docker", "CI/CD"],
+          tags: ["Identity & access", "Secure deployment", "CI/CD"],
         },
       ],
     },
@@ -165,25 +165,20 @@ export const content = {
       title: "Engineering range.",
       groups: [
         {
-          title: "Frontend & interfaces",
-          items: ["JavaScript", "TypeScript", "React", "Astro", "UI systems"],
+          title: "Development",
+          items: ["Python", "JavaScript", "TypeScript", "Kotlin", "React", "Astro", "FastAPI", "Android", "SQLite"],
         },
         {
-          title: "Backend & systems",
-          items: ["Python", "FastAPI", "Django", "Java", "Spring Boot", "Go"],
+          title: "Computer vision",
+          items: ["OpenCV", "YOLOv8", "ONNX Runtime"],
         },
         {
-          title: "Data & delivery",
-          items: ["PostgreSQL", "MySQL", "MongoDB", "Docker", "CI/CD"],
+          title: "Delivery",
+          items: ["Git", "GitHub Actions", "CI/CD", "Automated testing", "Linux"],
         },
         {
-          title: "Security & direction",
-          items: [
-            "OWASP thinking",
-            "Offensive & defensive security",
-            "Cloud security",
-            "Technical leadership",
-          ],
+          title: "Security",
+          items: ["Secure design", "Threat modeling", "Applied encryption", "Security headers"],
         },
       ],
     },
@@ -192,7 +187,7 @@ export const content = {
       title: "Where I have applied it.",
       items: [
         {
-          title: "Founder",
+          title: "Founder & Full-Stack Engineer",
           company: "FlowMind Studio",
           period: "January 2026 - Present",
           location: "Texas, United States | Remote",
@@ -451,7 +446,7 @@ export const content = {
           headline: "Asegurar la plataforma.",
           body:
             "Fundamentos de seguridad en la nube, identidad y accesos, y pipelines de despliegue seguros para infraestructura moderna.",
-          tags: ["Identidad y accesos", "Despliegue seguro", "Docker", "CI/CD"],
+          tags: ["Identidad y accesos", "Despliegue seguro", "CI/CD"],
         },
       ],
     },
@@ -483,25 +478,20 @@ export const content = {
       title: "Rango de ingeniería.",
       groups: [
         {
-          title: "Frontend e interfaces",
-          items: ["JavaScript", "TypeScript", "React", "Astro", "Sistemas de UI"],
+          title: "Desarrollo",
+          items: ["Python", "JavaScript", "TypeScript", "Kotlin", "React", "Astro", "FastAPI", "Android", "SQLite"],
         },
         {
-          title: "Backend y sistemas",
-          items: ["Python", "FastAPI", "Django", "Java", "Spring Boot", "Go"],
+          title: "Visión por computadora",
+          items: ["OpenCV", "YOLOv8", "ONNX Runtime"],
         },
         {
-          title: "Datos y entrega",
-          items: ["PostgreSQL", "MySQL", "MongoDB", "Docker", "CI/CD"],
+          title: "Entrega",
+          items: ["Git", "GitHub Actions", "CI/CD", "Pruebas automáticas", "Linux"],
         },
         {
-          title: "Seguridad y dirección",
-          items: [
-            "Pensamiento OWASP",
-            "Seguridad ofensiva y defensiva",
-            "Seguridad en la nube",
-            "Liderazgo técnico",
-          ],
+          title: "Seguridad",
+          items: ["Diseño seguro", "Modelado de amenazas", "Cifrado aplicado", "Cabeceras de seguridad"],
         },
       ],
     },
@@ -510,7 +500,7 @@ export const content = {
       title: "Dónde lo he aplicado.",
       items: [
         {
-          title: "Fundador",
+          title: "Fundador e Ingeniero Full-Stack",
           company: "FlowMind Studio",
           period: "enero 2026 - Presente",
           location: "Texas, Estados Unidos | Remoto",
