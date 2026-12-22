@@ -192,7 +192,6 @@ const hud = c.hero.hud;
                 {hud.faceRows.map(([k, v]) => (
                   <p class="hud-row"><span>{k}</span> <b>{v}</b></p>
                 ))}
-                <p class="hud-row"><span>{hud.match}</span> <b class="hud-green">99.8%</b></p>
               </div>
             </div>
 
@@ -417,19 +416,37 @@ const hud = c.hero.hud;
           >
             {c.project.cta} <span aria-hidden="true">↗</span>
           </a>
-          <p class="case-note">{c.project.confidential}</p>
         </div>
       </article>
 
-      <article class="panel locked reveal">
-        <span class="locked-id">{c.project.locked.id}</span>
-        <div>
-          <h3>{c.project.locked.title}</h3>
-          <p>{c.project.locked.body}</p>
-        </div>
-        <span class="redacted" aria-hidden="true"></span>
-        <span class="locked-status">{c.project.locked.status}</span>
-      </article>
+      <h3 class="sub-head reveal">{c.project.code.title}</h3>
+      <div class="work-grid">
+        {c.project.code.items.map((w) => (
+          <article class="panel work-card reveal">
+            <p class="cred-label">{w.id}</p>
+            <h4>{w.title}</h4>
+            <p>{w.body}</p>
+            <ul class="chips" role="list">
+              {w.tags.map((t) => <li>{t}</li>)}
+            </ul>
+            <a class="work-link" href={w.url} target="_blank" rel="noreferrer noopener" aria-label={`${c.project.code.cta}: ${w.title}`}>
+              {c.project.code.cta} <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <h3 class="sub-head reveal">{c.project.clients.title}</h3>
+      <ul class="client-grid" role="list">
+        {c.project.clients.items.map((w) => (
+          <li class="reveal">
+            <a class="panel client-card" href={w.url} target="_blank" rel="noreferrer noopener">
+              <strong>{w.title} <span aria-hidden="true">↗</span></strong>
+              <span>{w.body}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <!-- CONTACT -->

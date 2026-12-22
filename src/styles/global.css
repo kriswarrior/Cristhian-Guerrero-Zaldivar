@@ -1123,46 +1123,63 @@ kbd {
   justify-self: start;
   margin-top: 0.4rem;
 }
-.case-note {
-  font: 400 0.76rem var(--font-mono);
-  color: var(--dim);
-}
-
-.locked {
-  display: flex;
-  align-items: center;
-  gap: 1.4rem;
-  margin-top: 1rem;
-  padding: 1.3rem 1.6rem;
-  border-style: dashed;
-  overflow: hidden;
-}
-.locked h3 {
-  font: 700 1.4rem var(--font-display);
-  text-transform: uppercase;
+/* ---------- Open source & client sites ---------- */
+.sub-head {
+  margin: 2.6rem 0 1rem;
+  font: 700 1.6rem var(--font-display);
   letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
-.locked p {
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+}
+.work-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1.5rem;
+}
+.work-card h4 {
+  font: 700 1.5rem/1.1 var(--font-display);
+  text-transform: uppercase;
+}
+.work-card > p:not(.cred-label) {
   color: var(--muted);
-  font-size: 0.92rem;
 }
-.locked-id {
-  font: 600 0.74rem var(--font-mono);
-  letter-spacing: 0.14em;
-  color: var(--dim);
-}
-.locked-status {
-  margin-left: auto;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  font: 600 0.68rem var(--font-mono);
-  letter-spacing: 0.14em;
+.work-link {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font: 600 0.8rem var(--font-mono);
   color: var(--green);
-  white-space: nowrap;
 }
-.redacted {
-  display: none;
+.work-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.client-card {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  height: 100%;
+  padding: 1.1rem 1.3rem;
+}
+.client-card > span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.client-card:hover strong {
+  color: var(--green);
 }
 
 /* ---------- Contact ---------- */
@@ -1554,13 +1571,8 @@ kbd {
     justify-self: stretch;
     justify-content: center;
   }
-  .locked {
-    flex-direction: column;
-    text-align: center;
-    gap: 0.8rem;
-  }
-  .locked-status {
-    margin-left: 0;
+  .work-card .chips {
+    justify-content: flex-start;
   }
 
   .c-row {

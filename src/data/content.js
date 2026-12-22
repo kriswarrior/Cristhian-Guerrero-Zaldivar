@@ -1,12 +1,12 @@
 // Bilingual content. Plain JS (no Astro imports) so the CV generator can reuse it.
-// Rule: no client names anywhere. FlowMind Studio is the only project shown.
+// Client sites are listed with each client's permission.
 
 export const content = {
   en: {
     htmlLang: "en",
     ogLocale: "en_US",
     meta: {
-      title: "Cristhian Guerrero Zaldivar | Cybersecurity Engineer & Developer",
+      title: "Cristhian Guerrero Zaldivar | Cybersecurity Engineer & Full-Stack Developer",
       description:
         "Portfolio of Cristhian Guerrero Zaldivar, cybersecurity engineer graduated from the University of Informatics Sciences (UCI), Havana. Secure design, defense, offensive security, cloud and software development. Founder of FlowMind Studio.",
       keywords: [
@@ -29,7 +29,7 @@ export const content = {
         about: "About",
         fronts: "Fronts",
         credentials: "Credentials",
-        project: "Project",
+        project: "Projects",
         contact: "Contact",
       },
       menu: "Menu",
@@ -50,7 +50,7 @@ export const content = {
       },
     },
     hero: {
-      eyebrow: "CYBERSECURITY ENGINEER · DEVELOPER",
+      eyebrow: "CYBERSECURITY ENGINEER & FULL-STACK DEVELOPER | APPLICATION SECURITY · DEVSECOPS",
       intro: "I design, attack, defend and ship secure systems.",
       body:
         "Cybersecurity engineer graduated from the University of Informatics Sciences (UCI) in Havana, trained across secure design, defense, offensive security and cloud. I build software with an attacker's mindset, and I run FlowMind Studio as my own proving ground.",
@@ -72,14 +72,13 @@ export const content = {
         tracking: "TRACKING...",
         analysis: "ANALYSIS",
         checks: ["SECURE DESIGN", "DEFENSIVE SEC", "OFFENSIVE SEC", "CLOUD SEC"],
-        faceTitle: "FACE ID",
+        faceTitle: "PROFILE",
         faceRows: [
           ["SUBJECT", "C. GUERRERO Z."],
           ["ROLE", "CYBERSEC ENG."],
           ["ALMA MATER", "UCI HAVANA"],
           ["BASE", "AUSTIN, TX"],
         ],
-        match: "MATCH",
         locked: "TARGET LOCKED",
       },
     },
@@ -156,7 +155,7 @@ export const content = {
         {
           school: "Edutin Academy",
           degree:
-            "Associate's degree, Computer and Information Sciences and Support Services",
+            "Diploma, Computer and Information Sciences and Support Services",
           period: "January 2023 - February 2024",
         },
       ],
@@ -194,7 +193,7 @@ export const content = {
       items: [
         {
           title: "Founder",
-          company: "FlowMind LLC",
+          company: "FlowMind Studio",
           period: "January 2026 - Present",
           location: "Texas, United States | Remote",
           body:
@@ -202,7 +201,7 @@ export const content = {
           highlights: [
             "Full-stack delivery from concept to production",
             "Performance, search and security-aware structure",
-            "Client engagements kept confidential",
+            "Four client websites live in production",
           ],
         },
         {
@@ -236,13 +235,44 @@ export const content = {
       live: "LIVE",
       cta: "Visit flowmindstudio.com",
       imageAlt: "Preview of the FlowMind Studio website",
-      confidential:
-        "Client engagements are confidential and intentionally not showcased here.",
-      locked: {
-        id: "CASE_002",
-        title: "Security labs & write-ups",
-        status: "IN PREPARATION",
-        body: "Lab walkthroughs and research notes will be published here.",
+      code: {
+        title: "Open source",
+        cta: "View code",
+        items: [
+          {
+            id: "CASE_002",
+            title: "SMS-C",
+            body:
+              "Android SMS app with optional end-to-end encryption. It never requests internet permission, and its README states what it does and doesn't protect.",
+            tags: ["Kotlin", "Jetpack Compose", "AES-256-GCM"],
+            url: "https://github.com/kriswarrior/SMS-C",
+          },
+          {
+            id: "CASE_003",
+            title: "Face Registry",
+            body:
+              "Face recognition and live expression detection that runs entirely on your machine, with 86 automated tests and a strict content security policy.",
+            tags: ["Python", "FastAPI", "ONNX Runtime", "SQLite"],
+            url: "https://github.com/kriswarrior/face-recognition-emotion-detection",
+          },
+          {
+            id: "CASE_004",
+            title: "Traffic Light Detection",
+            body:
+              "Training and real-time detection on the Traffic Lights of New York dataset.",
+            tags: ["Python", "YOLOv8", "OpenCV"],
+            url: "https://github.com/kriswarrior/TrafficLight-Classification-Model",
+          },
+        ],
+      },
+      clients: {
+        title: "Client websites",
+        items: [
+          { title: "ZC Cleaning Services", url: "https://www.zcleaningservices.com/", body: "Bilingual cleaning-service website" },
+          { title: "Fox Agence", url: "https://www.foxagence.com/", body: "Bilingual employment-agency website" },
+          { title: "Brilliant Cleaning Services", url: "https://www.brilliantcleaningservicesllc.com/", body: "Cleaning-service website" },
+          { title: "UltraShine Inc.", url: "https://www.ultrashineca.com/", body: "Cleaning & painting website" },
+        ],
       },
     },
     contact: {
@@ -271,12 +301,12 @@ export const content = {
       download: "Download PDF",
       file: "Personnel file",
       stamp: "GRADUATE",
-      headline: "Cybersecurity Engineer | Developer | Founder of FlowMind Studio",
+      headline: "Cybersecurity Engineer & Full-Stack Developer | Application Security · DevSecOps",
       profileTitle: "Profile",
       profile:
         "Cybersecurity engineer graduated from the University of Informatics Sciences (UCI), Havana, trained across secure design, defense, offensive security and cloud. Developer and founder of FlowMind Studio, building and securing real products in production from Austin, Texas.",
       frontsTitle: "Security fronts",
-      projectTitle: "Flagship project",
+      projectTitle: "Projects",
       experienceTitle: "Experience",
       educationTitle: "Education",
       stackTitle: "Technical range",
@@ -294,7 +324,7 @@ export const content = {
     htmlLang: "es",
     ogLocale: "es_ES",
     meta: {
-      title: "Cristhian Guerrero Zaldivar | Ingeniero en Ciberseguridad y Desarrollador",
+      title: "Cristhian Guerrero Zaldivar | Ingeniero en Ciberseguridad y Desarrollador Full-Stack",
       description:
         "Portafolio de Cristhian Guerrero Zaldivar, ingeniero en Ciberseguridad graduado de la Universidad de las Ciencias Informáticas (UCI), La Habana. Diseño seguro, defensa, seguridad ofensiva, nube y desarrollo de software. Fundador de FlowMind Studio.",
       keywords: [
@@ -317,7 +347,7 @@ export const content = {
         about: "Sobre mí",
         fronts: "Frentes",
         credentials: "Credenciales",
-        project: "Proyecto",
+        project: "Proyectos",
         contact: "Contacto",
       },
       menu: "Menú",
@@ -338,7 +368,7 @@ export const content = {
       },
     },
     hero: {
-      eyebrow: "INGENIERO EN CIBERSEGURIDAD · DESARROLLADOR",
+      eyebrow: "INGENIERO EN CIBERSEGURIDAD Y DESARROLLADOR FULL-STACK | SEGURIDAD DE APLICACIONES · DEVSECOPS",
       intro: "Diseño, defiendo y pongo a prueba sistemas seguros.",
       body:
         "Ingeniero en Ciberseguridad graduado de la Universidad de las Ciencias Informáticas (UCI) en La Habana, con formación en diseño seguro, defensa, seguridad ofensiva y nube. Construyo software con mentalidad de atacante y dirijo FlowMind Studio como mi propio campo de pruebas.",
@@ -360,14 +390,13 @@ export const content = {
         tracking: "RASTREANDO...",
         analysis: "ANÁLISIS",
         checks: ["DISEÑO SEGURO", "SEG. DEFENSIVA", "SEG. OFENSIVA", "SEG. EN NUBE"],
-        faceTitle: "FACE ID",
+        faceTitle: "PERFIL",
         faceRows: [
           ["SUJETO", "C. GUERRERO Z."],
           ["ROL", "ING. CIBERSEG."],
           ["ALMA MATER", "UCI LA HABANA"],
           ["BASE", "AUSTIN, TX"],
         ],
-        match: "COINCIDENCIA",
         locked: "OBJETIVO FIJADO",
       },
     },
@@ -444,7 +473,7 @@ export const content = {
         {
           school: "Edutin Academy",
           degree:
-            "Grado asociado, Ciencias de la Computación y Servicios de Soporte de Información",
+            "Diploma, Ciencias de la Computación y Servicios de Soporte de Información",
           period: "enero 2023 - febrero 2024",
         },
       ],
@@ -482,7 +511,7 @@ export const content = {
       items: [
         {
           title: "Fundador",
-          company: "FlowMind LLC",
+          company: "FlowMind Studio",
           period: "enero 2026 - Presente",
           location: "Texas, Estados Unidos | Remoto",
           body:
@@ -490,7 +519,7 @@ export const content = {
           highlights: [
             "Entrega full-stack desde el concepto hasta producción",
             "Estructura orientada a rendimiento, búsqueda y seguridad",
-            "Trabajo con clientes mantenido en confidencialidad",
+            "Cuatro sitios web de clientes en producción",
           ],
         },
         {
@@ -524,13 +553,44 @@ export const content = {
       live: "EN VIVO",
       cta: "Visitar flowmindstudio.com",
       imageAlt: "Vista previa del sitio web de FlowMind Studio",
-      confidential:
-        "Los trabajos con clientes son confidenciales y no se muestran aquí a propósito.",
-      locked: {
-        id: "CASO_002",
-        title: "Laboratorios y write-ups de seguridad",
-        status: "EN PREPARACIÓN",
-        body: "Aquí se publicarán recorridos de laboratorios y notas de investigación.",
+      code: {
+        title: "Código abierto",
+        cta: "Ver código",
+        items: [
+          {
+            id: "CASO_002",
+            title: "SMS-C",
+            body:
+              "App de SMS para Android con cifrado de extremo a extremo opcional. Nunca pide permiso de internet, y su README explica qué protege y qué no.",
+            tags: ["Kotlin", "Jetpack Compose", "AES-256-GCM"],
+            url: "https://github.com/kriswarrior/SMS-C",
+          },
+          {
+            id: "CASO_003",
+            title: "Face Registry",
+            body:
+              "Reconocimiento facial y detección de expresiones en vivo que funciona por completo en tu equipo, con 86 pruebas automáticas y una política de contenido estricta.",
+            tags: ["Python", "FastAPI", "ONNX Runtime", "SQLite"],
+            url: "https://github.com/kriswarrior/face-recognition-emotion-detection",
+          },
+          {
+            id: "CASO_004",
+            title: "Detección de semáforos",
+            body:
+              "Entrenamiento y detección en tiempo real con el conjunto de datos Traffic Lights of New York.",
+            tags: ["Python", "YOLOv8", "OpenCV"],
+            url: "https://github.com/kriswarrior/TrafficLight-Classification-Model",
+          },
+        ],
+      },
+      clients: {
+        title: "Sitios web de clientes",
+        items: [
+          { title: "ZC Cleaning Services", url: "https://www.zcleaningservices.com/", body: "Web bilingüe de servicios de limpieza" },
+          { title: "Fox Agence", url: "https://www.foxagence.com/", body: "Web bilingüe de agencia de empleo" },
+          { title: "Brilliant Cleaning Services", url: "https://www.brilliantcleaningservicesllc.com/", body: "Web de servicios de limpieza" },
+          { title: "UltraShine Inc.", url: "https://www.ultrashineca.com/", body: "Web de limpieza y pintura" },
+        ],
       },
     },
     contact: {
@@ -560,12 +620,12 @@ export const content = {
       download: "Descargar PDF",
       file: "Expediente personal",
       stamp: "GRADUADO",
-      headline: "Ingeniero en Ciberseguridad | Desarrollador | Fundador de FlowMind Studio",
+      headline: "Ingeniero en Ciberseguridad y Desarrollador Full-Stack | Seguridad de Aplicaciones · DevSecOps",
       profileTitle: "Perfil",
       profile:
         "Ingeniero en Ciberseguridad graduado de la Universidad de las Ciencias Informáticas (UCI), La Habana, con formación en diseño seguro, defensa, seguridad ofensiva y nube. Desarrollador y fundador de FlowMind Studio, construyendo y asegurando productos reales en producción desde Austin, Texas.",
       frontsTitle: "Frentes de seguridad",
-      projectTitle: "Proyecto principal",
+      projectTitle: "Proyectos",
       experienceTitle: "Experiencia",
       educationTitle: "Educación",
       stackTitle: "Rango técnico",

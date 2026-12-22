@@ -1,8 +1,8 @@
 # Cristhian Guerrero Zaldivar | Portfolio
 
-Personal bilingual (EN/ES) portfolio of a cybersecurity engineer (UCI Havana) and developer.
-Built with Astro for GitHub Pages. HUD / terminal aesthetic, no client work shown:
-FlowMind Studio is the only featured project.
+Personal bilingual (EN/ES) portfolio of a cybersecurity engineer (UCI Havana) and full-stack developer.
+Built with Astro for GitHub Pages. HUD / terminal aesthetic. Features FlowMind Studio,
+open source projects and live client websites.
 
 ## Stack
 

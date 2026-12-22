@@ -50,8 +50,8 @@ export const buildStructuredData = (lang) => {
         email: site.email,
         jobTitle:
           lang === "es"
-            ? "Ingeniero en Ciberseguridad y Desarrollador"
-            : "Cybersecurity Engineer & Developer",
+            ? "Ingeniero en Ciberseguridad y Desarrollador Full-Stack"
+            : "Cybersecurity Engineer & Full-Stack Developer",
         alumniOf: {
           "@type": "CollegeOrUniversity",
           name:

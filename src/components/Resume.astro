@@ -75,6 +75,19 @@ const cvHref = `${base}/${site.assets.cv[lang]}`;
           </div>
           <p>{c.project.subtitle} {c.project.body}</p>
         </div>
+        {c.project.code.items.map((w) => (
+          <div class="entry">
+            <div class="entry-row">
+              <h3><a href={w.url}>{w.title}</a></h3>
+              <span>{w.tags.join(" · ")}</span>
+            </div>
+            <p>{w.body}</p>
+          </div>
+        ))}
+        <div class="entry">
+          <h3>{c.project.clients.title}</h3>
+          <p>{c.project.clients.items.map((w, i) => (<>{i > 0 && " · "}<a href={w.url}>{w.title}</a></>))}</p>
+        </div>
       </section>
 
       <section>
