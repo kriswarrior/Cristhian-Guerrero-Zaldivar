@@ -8,7 +8,7 @@ export const content = {
     meta: {
       title: "Cristhian Guerrero Zaldivar | Cybersecurity Engineer & Full-Stack Developer",
       description:
-        "Portfolio of Cristhian Guerrero Zaldivar, cybersecurity engineer graduated from the University of Informatics Sciences (UCI), Havana. Secure design, defense, offensive security, cloud and software development. Founder of FlowMind Studio.",
+        "Portfolio of Cristhian Guerrero Zaldivar, cybersecurity engineer graduated from the University of Informatics Sciences (UCI), Havana. Secure design, defense, offensive security, cloud and software development. Co-founder of FlowMind Studio.",
       keywords: [
         "Cristhian Guerrero Zaldivar",
         "Cristian Guerrero Zaldivar",
@@ -19,7 +19,7 @@ export const content = {
         "cloud security",
         "secure software development",
         "UCI Havana cybersecurity",
-        "FlowMind Studio founder",
+        "FlowMind Studio co-founder",
         "Austin Texas",
       ],
     },
@@ -53,7 +53,7 @@ export const content = {
       eyebrow: "CYBERSECURITY ENGINEER & FULL-STACK DEVELOPER | APPLICATION SECURITY · DEVSECOPS",
       intro: "I design, attack, defend and ship secure systems.",
       body:
-        "Cybersecurity engineer graduated from the University of Informatics Sciences (UCI) in Havana, trained across secure design, defense, offensive security and cloud. I build software with an attacker's mindset, and I run FlowMind Studio as my own proving ground.",
+        "Cybersecurity engineer graduated from the University of Informatics Sciences (UCI) in Havana, trained across secure design, defense, offensive security and cloud. I build software with an attacker's mindset, and I lead engineering at FlowMind Studio, the studio I co-founded.",
       ctas: {
         primary: "Explore credentials",
         secondary: "Flagship project",
@@ -87,11 +87,11 @@ export const content = {
       title: "Built to think like both sides.",
       paragraphs: [
         "I am a cybersecurity engineer and developer based in Austin, Texas. My degree at UCI covered the full security lifecycle: designing secure systems, defending them, attacking them to find what breaks, and protecting them in the cloud.",
-        "I also write software every day, which keeps my security work practical. FlowMind Studio, my largest personal project, is where it all comes together: a real product, in production, built and secured by me.",
+        "I also write software every day, which keeps my security work practical. FlowMind Studio, the studio I co-founded, is where it all comes together: real websites in production, with me leading how they are built and secured.",
       ],
       terminal: [
         { cmd: "whoami", out: "cristhian-guerrero-zaldivar" },
-        { cmd: "cat role.txt", out: "cybersecurity engineer | developer | founder" },
+        { cmd: "cat role.txt", out: "cybersecurity engineer | developer | co-founder" },
         { cmd: "ls fronts/", out: "design  defense  offense  cloud" },
         { cmd: "cat location.txt", out: "Austin, Texas | US" },
         { cmd: "echo $MODE", out: "building. breaking. securing." },
@@ -187,12 +187,12 @@ export const content = {
       title: "Where I have applied it.",
       items: [
         {
-          title: "Founder & Full-Stack Engineer",
+          title: "Co-Founder & Lead Engineer",
           company: "FlowMind Studio",
           period: "January 2026 - Present",
           location: "Texas, United States | Remote",
           body:
-            "Founder of FlowMind Studio, my own web studio and largest personal project. I lead architecture, delivery and quality end to end.",
+            "Co-founder of FlowMind Studio, a web studio I started with two friends. I lead architecture, delivery and quality end to end.",
           highlights: [
             "Full-stack delivery from concept to production",
             "Performance, search and security-aware structure",
@@ -226,9 +226,9 @@ export const content = {
       kicker: "Flagship project",
       caseId: "CASE_001",
       title: "FlowMind Studio",
-      subtitle: "My largest personal project, and a live sample of my work.",
+      subtitle: "The studio I co-founded, and a live sample of my work.",
       body:
-        "A studio I founded and operate end to end. It is public, in production, and shows how I build: structure, performance, search presence and security-aware delivery.",
+        "A web studio I started with two friends, where I lead engineering end to end. It is public, in production, and shows how I build: structure, performance, search presence and security-aware delivery.",
       shows: [
         "Full-stack delivery from concept to production",
         "Performance and technical SEO as first-class requirements",
@@ -307,7 +307,7 @@ export const content = {
       headline: "Cybersecurity Engineer & Full-Stack Developer | Application Security · DevSecOps",
       profileTitle: "Profile",
       profile:
-        "Cybersecurity engineer graduated from the University of Informatics Sciences (UCI), Havana, trained across secure design, defense, offensive security and cloud. Developer and founder of FlowMind Studio, building and securing real products in production from Austin, Texas.",
+        "Cybersecurity engineer graduated from the University of Informatics Sciences (UCI), Havana, trained across secure design, defense, offensive security and cloud. Developer and co-founder of FlowMind Studio, building and securing real products in production from Austin, Texas.",
       frontsTitle: "Security fronts",
       projectTitle: "Projects",
       experienceTitle: "Experience",
@@ -329,7 +329,7 @@ export const content = {
     meta: {
       title: "Cristhian Guerrero Zaldivar | Ingeniero en Ciberseguridad y Desarrollador Full-Stack",
       description:
-        "Portafolio de Cristhian Guerrero Zaldivar, ingeniero en Ciberseguridad graduado de la Universidad de las Ciencias Informáticas (UCI), La Habana. Diseño seguro, defensa, seguridad ofensiva, nube y desarrollo de software. Fundador de FlowMind Studio.",
+        "Portafolio de Cristhian Guerrero Zaldivar, ingeniero en Ciberseguridad graduado de la Universidad de las Ciencias Informáticas (UCI), La Habana. Diseño seguro, defensa, seguridad ofensiva, nube y desarrollo de software. Cofundador de FlowMind Studio.",
       keywords: [
         "Cristhian Guerrero Zaldivar",
         "Cristian Guerrero Zaldivar",
@@ -340,7 +340,7 @@ export const content = {
         "seguridad en la nube",
         "desarrollo seguro de software",
         "UCI La Habana ciberseguridad",
-        "fundador FlowMind Studio",
+        "cofundador FlowMind Studio",
         "Austin Texas",
       ],
     },
@@ -374,7 +374,7 @@ export const content = {
       eyebrow: "INGENIERO EN CIBERSEGURIDAD Y DESARROLLADOR FULL-STACK | SEGURIDAD DE APLICACIONES · DEVSECOPS",
       intro: "Diseño, defiendo y pongo a prueba sistemas seguros.",
       body:
-        "Ingeniero en Ciberseguridad graduado de la Universidad de las Ciencias Informáticas (UCI) en La Habana, con formación en diseño seguro, defensa, seguridad ofensiva y nube. Construyo software con mentalidad de atacante y dirijo FlowMind Studio como mi propio campo de pruebas.",
+        "Ingeniero en Ciberseguridad graduado de la Universidad de las Ciencias Informáticas (UCI) en La Habana, con formación en diseño seguro, defensa, seguridad ofensiva y nube. Construyo software con mentalidad de atacante y lidero la parte técnica de FlowMind Studio, el estudio que cofundé.",
       ctas: {
         primary: "Ver credenciales",
         secondary: "Proyecto principal",
@@ -408,11 +408,11 @@ export const content = {
       title: "Hecho para pensar como ambos bandos.",
       paragraphs: [
         "Soy ingeniero en Ciberseguridad y desarrollador radicado en Austin, Texas. Mi carrera en la UCI cubrió todo el ciclo de la seguridad: diseñar sistemas seguros, defenderlos, atacarlos para encontrar lo que falla y protegerlos en la nube.",
-        "Además escribo software a diario, y eso mantiene mi trabajo de seguridad aterrizado. FlowMind Studio, mi proyecto personal más grande, es donde todo se junta: un producto real, en producción, construido y asegurado por mí.",
+        "Además escribo software a diario, y eso mantiene mi trabajo de seguridad aterrizado. FlowMind Studio, el estudio que cofundé, es donde todo se junta: webs reales en producción, donde lidero cómo se construyen y se aseguran.",
       ],
       terminal: [
         { cmd: "whoami", out: "cristhian-guerrero-zaldivar" },
-        { cmd: "cat rol.txt", out: "ingeniero en ciberseguridad | desarrollador | fundador" },
+        { cmd: "cat rol.txt", out: "ingeniero en ciberseguridad | desarrollador | cofundador" },
         { cmd: "ls frentes/", out: "diseno  defensa  ofensiva  nube" },
         { cmd: "cat ubicacion.txt", out: "Austin, Texas | EE. UU." },
         { cmd: "echo $MODO", out: "construyendo. rompiendo. asegurando." },
@@ -508,12 +508,12 @@ export const content = {
       title: "Dónde lo he aplicado.",
       items: [
         {
-          title: "Fundador e Ingeniero Full-Stack",
+          title: "Cofundador e Ingeniero Principal",
           company: "FlowMind Studio",
           period: "enero 2026 - Presente",
           location: "Texas, Estados Unidos | Remoto",
           body:
-            "Fundador de FlowMind Studio, mi propio estudio web y mi proyecto personal más grande. Dirijo arquitectura, entrega y calidad de principio a fin.",
+            "Cofundador de FlowMind Studio, un estudio web que empecé con dos amigos. Dirijo arquitectura, entrega y calidad de principio a fin.",
           highlights: [
             "Entrega full-stack desde el concepto hasta producción",
             "Estructura orientada a rendimiento, búsqueda y seguridad",
@@ -547,9 +547,9 @@ export const content = {
       kicker: "Proyecto principal",
       caseId: "CASO_001",
       title: "FlowMind Studio",
-      subtitle: "Mi proyecto personal más grande, y una muestra directa de mi trabajo.",
+      subtitle: "El estudio que cofundé, y una muestra directa de mi trabajo.",
       body:
-        "Un estudio que fundé y opero de principio a fin. Es público, está en producción y muestra cómo construyo: estructura, rendimiento, presencia en buscadores y entrega consciente de la seguridad.",
+        "Un estudio web que empecé con dos amigos, donde lidero la parte técnica de principio a fin. Es público, está en producción y muestra cómo construyo: estructura, rendimiento, presencia en buscadores y entrega consciente de la seguridad.",
       shows: [
         "Entrega full-stack desde el concepto hasta producción",
         "Rendimiento y SEO técnico como requisitos de primer nivel",
@@ -629,7 +629,7 @@ export const content = {
       headline: "Ingeniero en Ciberseguridad y Desarrollador Full-Stack | Seguridad de Aplicaciones · DevSecOps",
       profileTitle: "Perfil",
       profile:
-        "Ingeniero en Ciberseguridad graduado de la Universidad de las Ciencias Informáticas (UCI), La Habana, con formación en diseño seguro, defensa, seguridad ofensiva y nube. Desarrollador y fundador de FlowMind Studio, construyendo y asegurando productos reales en producción desde Austin, Texas.",
+        "Ingeniero en Ciberseguridad graduado de la Universidad de las Ciencias Informáticas (UCI), La Habana, con formación en diseño seguro, defensa, seguridad ofensiva y nube. Desarrollador y cofundador de FlowMind Studio, construyendo y asegurando productos reales en producción desde Austin, Texas.",
       frontsTitle: "Frentes de seguridad",
       projectTitle: "Proyectos",
       experienceTitle: "Experiencia",
