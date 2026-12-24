@@ -196,7 +196,7 @@ export const content = {
           highlights: [
             "Full-stack delivery from concept to production",
             "Performance, search and security-aware structure",
-            "Four client websites live in production",
+            "Websites built for 8 businesses to date, including private projects",
           ],
         },
         {
@@ -269,7 +269,7 @@ export const content = {
         ],
       },
       clients: {
-        title: "Client websites",
+        title: "Selected client websites",
         items: [
           { title: "ZC Cleaning Services", url: "https://www.zcleaningservices.com/", body: "Bilingual cleaning-service website" },
           { title: "Fox Agence", url: "https://www.foxagence.com/", body: "Bilingual employment-agency website" },
@@ -517,7 +517,7 @@ export const content = {
           highlights: [
             "Entrega full-stack desde el concepto hasta producción",
             "Estructura orientada a rendimiento, búsqueda y seguridad",
-            "Cuatro sitios web de clientes en producción",
+            "Webs creadas para 8 negocios hasta hoy, incluidos proyectos particulares",
           ],
         },
         {
@@ -590,7 +590,7 @@ export const content = {
         ],
       },
       clients: {
-        title: "Sitios web de clientes",
+        title: "Selección de webs de clientes",
         items: [
           { title: "ZC Cleaning Services", url: "https://www.zcleaningservices.com/", body: "Web bilingüe de servicios de limpieza" },
           { title: "Fox Agence", url: "https://www.foxagence.com/", body: "Web bilingüe de agencia de empleo" },
